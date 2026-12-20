@@ -87,7 +87,7 @@ export default function ProjectsPage() {
             />
             <span className="project-band-scrim" aria-hidden="true" />
             <span className="project-band-cta">
-              {project.href.startsWith('/images/') ? 'View artwork' : 'View'} <ArrowRight size={20} strokeWidth={1.75} />
+              View <ArrowRight size={20} strokeWidth={1.75} />
             </span>
           </a>
         ))}

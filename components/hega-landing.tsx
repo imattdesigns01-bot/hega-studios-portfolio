@@ -65,7 +65,7 @@ export function HegaLanding() {
       {/* Showreel slot — swap this image for a <video> when the reel is ready */}
       <section className="showreel" aria-label="Studio showreel">
         <Photo src="/images/showreel-slide.jpg" alt="Person carrying a purple Slide branded tote bag while holding headphones" sizes="100vw" />
-        <FilmPlaceholder label="Showreel coming soon" />
+        <FilmPlaceholder label="Coming soon" />
       </section>
 
       <section className="approach" id="approach">

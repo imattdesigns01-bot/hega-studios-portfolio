@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
-import { FilmPlaceholder } from '@/components/film-placeholder'
+import { LoopingVideo, Showreel } from '@/components/showreel'
 
 const work = [
   { title: 'Slide', year: '2025', src: '/images/work-slide.jpg', alt: 'Purple woven cloth tag embroidered with the Slide logo', position: '50% 50%', href: '/projects/slide' },
@@ -28,6 +28,11 @@ const quotes = [
   ['Strategic Branding & Identity With Immediate Impact.', 'Our new branding resonated with our audience immediately. We’ve received so many compliments and new business inquiries.', 'Amanda Lopez', 'Lumen'],
   ['UX Design That Transformed Our User Experience.', 'Their UX design made our platform more intuitive and enjoyable to use. Customer satisfaction has dramatically improved.', 'Jason Carter', 'Juniper'],
 ]
+
+function ServiceTitle({ title }: { title: string }) {
+  const split = title.lastIndexOf(' ')
+  return <>{title.slice(0, split)}<br />{title.slice(split + 1)}</>
+}
 
 function Photo({ src, alt, className = '', position = '50% 50%', sizes = '(max-width: 700px) 100vw, 50vw', priority = false }: { src: string; alt: string; className?: string; position?: string; sizes?: string; priority?: boolean }) {
   return <Image className={className} src={src} alt={alt} fill sizes={sizes} priority={priority} style={{ objectPosition: position }} />
@@ -62,11 +67,7 @@ export function HegaLanding() {
         </div>
       </section>
 
-      {/* Showreel slot — swap this image for a <video> when the reel is ready */}
-      <section className="showreel" aria-label="Studio showreel">
-        <Photo src="/images/showreel-slide.jpg" alt="Person carrying a purple Slide branded tote bag while holding headphones" sizes="100vw" />
-        <FilmPlaceholder label="Coming soon" />
-      </section>
+      <Showreel />
 
       <section className="approach" id="approach">
         <div className="approach-art"><Photo src="/images/approach-waves.jpg" alt="Abstract sculptural black and white waves" /></div>
@@ -93,7 +94,7 @@ export function HegaLanding() {
 
       <section className="services-section" id="services">
         <div className="section-heading"><div><h2>Our services</h2><p className="section-sub">Discover the creative capabilities and expertise we<br className="desktop-break" /> bring to help your business move forward.</p></div></div>
-        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className={`service-image${service.id === 'content-production' ? ' service-image--placeholder' : ''}`}><Photo src={service.src} alt={service.alt} position={service.position} />{service.id === 'content-production' && <FilmPlaceholder />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}>{service.title}</Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
+        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image">{service.id === 'content-production' ? <LoopingVideo src="/videos/content-production-new.mp4" poster={service.src} label="Content Production reel" defer /> : <Photo src={service.src} alt={service.alt} position={service.position} />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}><ServiceTitle title={service.title} /></Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
       </section>
 
       <section className="testimonials" id="testimonials">

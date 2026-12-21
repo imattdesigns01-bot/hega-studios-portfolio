@@ -1,18 +1,22 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
-export function LoopingVideo({ src, poster, label, defer = false }: {
+export function LoopingVideo({ src, poster, label, defer = false, soundControl = false, closingTitle }: {
   src: string
   poster: string
   label: string
   defer?: boolean
+  soundControl?: boolean
+  closingTitle?: string
 }) {
   const video = useRef<HTMLVideoElement>(null)
   const [active, setActive] = useState(!defer)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [soundOn, setSoundOn] = useState(false)
+  const [hasPlayed, setHasPlayed] = useState(false)
 
   useEffect(() => {
     const player = video.current
@@ -53,19 +57,37 @@ export function LoopingVideo({ src, poster, label, defer = false }: {
         ref={video}
         src={active ? src : undefined}
         poster={poster}
-        muted
+        muted={!soundOn}
         loop
         playsInline
         preload={defer ? 'none' : 'auto'}
         aria-label={label}
-        onPlay={() => setPlaying(true)}
+        onPlay={() => { setPlaying(true); setHasPlayed(true) }}
         onPause={() => setPlaying(false)}
+        onVolumeChange={() => setSoundOn(!video.current?.muted)}
         onError={() => setFailed(true)}
       />
+      {closingTitle && !hasPlayed && (
+        <div className="case-closing-fallback" aria-hidden="true">
+          <h2>{closingTitle}</h2>
+        </div>
+      )}
       {active && !failed && (
+        <>
+        {soundControl && (
+          <button className="showreel-toggle showreel-sound-toggle" type="button" onClick={() => {
+            const player = video.current
+            if (!player) return
+            player.muted = !player.muted
+            setSoundOn(!player.muted)
+          }} aria-label={soundOn ? 'Mute sound' : 'Unmute sound'}>
+            {soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
+        )}
         <button className="showreel-toggle" type="button" onClick={togglePlayback} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
           {playing ? <Pause size={18} /> : <Play size={18} />}
         </button>
+        </>
       )}
     </>
   )

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
+import { LoopingVideo } from '@/components/showreel'
 
 export const metadata: Metadata = {
   title: 'Slide Home Insurance — Hega Studios',
@@ -35,14 +36,12 @@ export default function SlideCaseStudyPage() {
         </div>
       </section>
 
-      {/* Hero Visual — placeholder for future video/GIF animation */}
       <section className="case-media case-media--wide" aria-label="Slide rebrand introduction">
-        <Image
-          src="/images/slide/meet-new-look.jpg"
-          alt="Meet our new look banner on a purple gradient background"
-          fill
-          priority
-          sizes="100vw"
+        <LoopingVideo
+          src="/videos/slide-new-look-60.mp4"
+          poster="/images/slide/meet-new-look.jpg"
+          label="Slide New Look video"
+          soundControl
         />
       </section>
 
@@ -118,11 +117,13 @@ export default function SlideCaseStudyPage() {
           </div>
         </div>
 
-        {/* Motion placeholder: Purple Toggle Banner (future video/GIF animation) */}
-        <div className="case-toggle-band" aria-label="Slide animated toggle motif placeholder">
-          <div className="case-toggle-track">
-            <span className="case-toggle-thumb" />
-          </div>
+        <div className="case-toggle-band">
+          <LoopingVideo
+            src="/videos/slide-logo-animation.mp4"
+            poster="/images/slide/logo-animation-poster.jpg"
+            label="Slide logo animation"
+            defer
+          />
         </div>
 
         {/* Full-bleed: Support Representative */}
@@ -182,13 +183,13 @@ export default function SlideCaseStudyPage() {
           </div>
         </div>
 
-        {/* Full-bleed: Slide Shows Up — placeholder for future video/GIF animation */}
+        {/* Full-bleed: Slide Shows Up */}
         <div className="case-media case-media--wide">
-          <Image
-            src="/images/slide/shows-up.jpg"
-            alt="Slide Shows Up slogan paired with the Slide toggle icon"
-            fill
-            sizes="100vw"
+          <LoopingVideo
+            src="/videos/slide-shows-up.mp4"
+            poster="/images/slide/shows-up.jpg"
+            label="Slide Shows Up animation"
+            defer
           />
         </div>
 
@@ -203,12 +204,16 @@ export default function SlideCaseStudyPage() {
             />
           </div>
           <div className="case-media case-media--square">
-            <Image
-              src="/images/slide/tshirt.jpg"
-              alt="Cream t-shirt illustrated with Stronger Together, Slide It Forward artwork"
-              fill
-              sizes="(max-width: 700px) 100vw, 50vw"
-            />
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/images/slide/tshirt.jpg" />
+              <Image
+                src="/images/slide/slide-gif.gif"
+                alt="Cream t-shirt illustrated with Stronger Together, Slide It Forward artwork"
+                fill
+                unoptimized
+                sizes="(max-width: 700px) 100vw, 50vw"
+              />
+            </picture>
           </div>
         </div>
 
@@ -263,17 +268,15 @@ export default function SlideCaseStudyPage() {
           />
         </div>
 
-        {/* Full-bleed Closing Visual — placeholder for future video/GIF animation */}
+        {/* Full-bleed Closing Visual */}
         <div className="case-closing">
-          <Image
-            src="/images/slide/more-than-coverage.jpg"
-            alt="Customer support team members smiling while assisting clients"
-            fill
-            sizes="100vw"
-            style={{ objectPosition: '50% 30%' }}
+          <LoopingVideo
+            src="/videos/slide-last-media.mp4"
+            poster="/images/slide/more-than-coverage.jpg"
+            label="More than coverage"
+            defer
+            closingTitle="More than coverage"
           />
-          <div className="case-closing-scrim" aria-hidden="true" />
-          <h2>More than<br />coverage</h2>
         </div>
       </section>
 

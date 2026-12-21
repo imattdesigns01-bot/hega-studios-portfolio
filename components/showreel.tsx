@@ -12,7 +12,9 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
   closingTitle?: string
 }) {
   const video = useRef<HTMLVideoElement>(null)
+  const userPaused = useRef(false)
   const [active, setActive] = useState(!defer)
+  const [inView, setInView] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const [soundOn, setSoundOn] = useState(false)
@@ -33,22 +35,37 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
 
   useEffect(() => {
     const player = video.current
+    if (!player) return
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting && entry.intersectionRatio >= 0.15)
+    }, { threshold: 0.15 })
+    observer.observe(player)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const player = video.current
     if (!player || !active) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const syncMotion = () => {
-      if (motion.matches) player.pause()
+      if (!inView || motion.matches || userPaused.current) player.pause()
       else void player.play().catch(() => setPlaying(false))
     }
     syncMotion()
     motion.addEventListener('change', syncMotion)
     return () => motion.removeEventListener('change', syncMotion)
-  }, [active])
+  }, [active, inView])
 
   function togglePlayback() {
     const player = video.current
     if (!player) return
-    if (player.paused) void player.play().catch(() => setPlaying(false))
-    else player.pause()
+    if (player.paused) {
+      userPaused.current = false
+      void player.play().catch(() => setPlaying(false))
+    } else {
+      userPaused.current = true
+      player.pause()
+    }
   }
 
   return (

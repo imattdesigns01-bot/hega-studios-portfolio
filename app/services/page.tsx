@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { FilmPlaceholder } from '@/components/film-placeholder'
+import { LoopingVideo } from '@/components/showreel'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
@@ -16,7 +16,7 @@ type Service = {
   intro: string
   imageAlt: string
   details: { title: string; description: string }[]
-  film?: boolean
+  video?: string
 }
 
 const services: Service[] = [
@@ -65,7 +65,7 @@ const services: Service[] = [
     title: 'Content Production',
     intro: 'We create visual content that tells your story with clarity and character, giving your brand a steady supply of engaging material.',
     imageAlt: 'Editorial portrait of a vendor framed by traditional calligraphy',
-    film: true,
+    video: '/videos/services-content-production.mp4',
     details: [
       {
         title: 'Content Planning & Direction',
@@ -115,15 +115,23 @@ export default function ServicesPage() {
       {services.map((service, index) => (
         <section key={service.id} id={service.id} className="service-detail">
           <div className="service-detail-media">
-            <Image
-              src={`/images/services/${service.id}.webp`}
-              alt={service.imageAlt}
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              style={service.film ? { objectPosition: '50% 43%' } : undefined}
-            />
-            {service.film && <FilmPlaceholder />}
+            {service.video ? (
+              <LoopingVideo
+                src={service.video}
+                poster={`/images/services/${service.id}-poster.webp`}
+                label="Content Production video"
+                defer
+                soundControl
+              />
+            ) : (
+              <Image
+                src={`/images/services/${service.id}.webp`}
+                alt={service.imageAlt}
+                fill
+                priority={index === 0}
+                sizes="100vw"
+              />
+            )}
           </div>
           <div className="service-detail-content">
             <h2>{service.id === 'marketing-design' ? <>Marketing<br />Design</> : service.title}</h2>

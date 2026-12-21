@@ -63,7 +63,7 @@ export function HegaLanding() {
             <br className="desktop-break" />{' '}
             <span className="hero-intro-line">campaigns and digital experiences that connect with people.</span>
           </p>
-          <a className="light-button" href="#services">See how we can help</a>
+          <a className="light-button" href="/contact">See how we can help</a>
         </div>
       </section>
 

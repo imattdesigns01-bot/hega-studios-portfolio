@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
+import { LoopingVideo } from '@/components/showreel'
 
 export const metadata: Metadata = {
   title: 'Dgytal Designs & Marketing — Hega Studios',
@@ -82,7 +83,14 @@ export default function DgytalCaseStudyPage() {
       </section>
 
       <section className="case-gallery" aria-label="Dgytal brand showcase">
-        <DgytalMedia image={image('brand-mark', 'Dgytal Designs & Marketing logo on a navy background')} />
+        <div className="case-media case-media--wide">
+          <LoopingVideo
+            src="/videos/dgytal-logo-animation.mp4"
+            poster="/images/dgytal/brand-mark.webp"
+            label="Dgytal Designs & Marketing logo animation"
+            defer
+          />
+        </div>
         <DgytalPair images={[
           image('mug', 'Ceramic mug featuring the Dgytal logo'),
           image('business-card', 'Hand holding a Dgytal business card'),
@@ -110,7 +118,14 @@ export default function DgytalCaseStudyPage() {
           image('notebook', 'Dgytal notebooks on a wooden desk'),
         ]} />
         <DgytalMedia image={image('team', 'Dgytal team members working together in the studio')} />
-        <DgytalMedia image={image('social', 'Dgytal social media design tips')} />
+        <div className="case-media case-media--wide">
+          <LoopingVideo
+            src="/videos/dgytal-scroll.mp4"
+            poster="/images/dgytal/social.webp"
+            label="Dgytal social media design scroll"
+            defer
+          />
+        </div>
         <DgytalMedia image={image('mobile', 'Dgytal social content displayed on a phone')} />
         <DgytalMedia image={image('flyer', 'Dgytal marketing flyers for creative business growth')} />
         <DgytalMedia image={image('office', 'Dgytal identity displayed on a conference room wall')} />

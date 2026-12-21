@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
+import { LoopingVideo } from '@/components/showreel'
 
 export const metadata: Metadata = {
   title: "The Gift of Lasting Moments — Henry's Camera | Hega Studios",
@@ -88,10 +89,17 @@ export default function HenrysCameraCaseStudyPage() {
           image('under-500', 'Green Great Gifts Under $500 campaign creative'),
         ]} />
         <CampaignMedia image={image('citylight', "Henry's and Panasonic campaign poster in a citylight display")} />
-        <CampaignPair images={[
-          image('campaign-mark', 'The Gift of Lasting Moments campaign wordmark'),
-          image('campaign-colors', 'Red, orange, green and teal seasonal campaign palette'),
-        ]} />
+        <div className="case-grid-2">
+          <div className="case-media case-media--square">
+            <LoopingVideo
+              src="/videos/gift-of-lasting-moments-logo.mp4"
+              poster="/images/henrys-camera/campaign-mark.webp"
+              label="The Gift of Lasting Moments logo animation"
+              defer
+            />
+          </div>
+          <CampaignMedia image={image('campaign-colors', 'Red, orange, green and teal seasonal campaign palette')} square />
+        </div>
         <CampaignMedia image={image('foldable', "Henry's holiday gift guide displayed on a folding phone")} />
         <CampaignMedia image={image('family', 'A family outdoors sharing a moment with a camera')} />
         <CampaignMedia image={image('gift-tag', 'A Gift of Lasting Moments tag on a wrapped present')} />
@@ -116,7 +124,18 @@ export default function HenrysCameraCaseStudyPage() {
         </div>
         <CampaignMedia image={image('station-poster', 'Henry’s and DJI campaign poster at a transit station')} />
         <CampaignMedia image={image('mobile', 'Holiday gift guide viewed on a phone')} />
-        <CampaignMedia image={image('email', 'Henry’s and DJI holiday gift guide email campaign')} />
+        <div className="case-media case-media--wide">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/images/henrys-camera/email.webp" />
+            <Image
+              src="/images/henrys-camera/gift-of-moments.gif"
+              alt="Henry’s and DJI holiday gift guide email campaign"
+              fill
+              unoptimized
+              sizes="100vw"
+            />
+          </picture>
+        </div>
       </section>
       <ContactSection />
       <SiteFooter />

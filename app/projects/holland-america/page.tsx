@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
+import { LoopingVideo } from '@/components/showreel'
 
 export const metadata: Metadata = {
   title: 'Holland America Line — Hega Studios',
@@ -74,7 +75,15 @@ export default function HollandAmericaCaseStudyPage() {
       </section>
 
       <section className="case-gallery" aria-label="Holland America Line campaign showcase">
-        <CampaignMedia image={image('street-campaign', 'Holland America Line campaign featuring travelers exploring a destination')} />
+        <div className="case-media case-media--wide" style={{ aspectRatio: '1860 / 1080' }}>
+          <LoopingVideo
+            src="/videos/holland-america-reel.mp4"
+            poster="/images/holland-america/street-campaign.webp"
+            label="Holland America campaign reel"
+            defer
+            soundControl
+          />
+        </div>
         <CampaignMedia image={image('brochures', 'Holland America Line destination brochures arranged on a wooden table')} />
         <CampaignMedia image={image('denim', 'Holland America Line branded shirt under a denim jacket')} />
         <CampaignMedia image={image('mobile', 'Holland America Line promotional offer displayed on a phone')} />
@@ -88,7 +97,14 @@ export default function HollandAmericaCaseStudyPage() {
         </div>
         <CampaignMedia image={image('brochure-grid', 'Holland America Line brochures for eight destinations')} />
         <CampaignMedia image={image('city-banner', 'Holland America Line 3 Day Deal banner on a city building')} />
-        <CampaignMedia image={image('digital-ads', 'Holland America Line 3 Day Deal digital campaign variations')} />
+        <div className="case-media case-media--wide">
+          <LoopingVideo
+            src="/videos/holland-scroll.mp4"
+            poster="/images/holland-america/digital-ads.webp"
+            label="Holland America 3 Day Deal campaign scroll"
+            defer
+          />
+        </div>
         <CampaignMedia image={image('phone-strip', 'Holland America Line campaign on a phone resting on striped fabric')} />
         <CampaignMedia image={image('gift-card', 'Hands holding a Holland America Line branded card')} />
         <CampaignMedia image={image('beach', 'Traveler relaxing on a beach with a Holland America Line towel')} />

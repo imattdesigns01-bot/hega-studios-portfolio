@@ -13,9 +13,9 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
 }) {
   const video = useRef<HTMLVideoElement>(null)
   const userPaused = useRef(false)
-  const autoplayBlocked = useRef(false)
   const [active, setActive] = useState(!defer)
   const [inView, setInView] = useState(false)
+  const [motionAllowed, setMotionAllowed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const [soundOn, setSoundOn] = useState(false)
@@ -35,6 +35,14 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
   }, [defer])
 
   useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotionPreference = () => setMotionAllowed(!motion.matches)
+    updateMotionPreference()
+    motion.addEventListener('change', updateMotionPreference)
+    return () => motion.removeEventListener('change', updateMotionPreference)
+  }, [])
+
+  useEffect(() => {
     const player = video.current
     if (!player) return
     const observer = new IntersectionObserver(([entry]) => {
@@ -51,11 +59,10 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
     let retries = 0
     let stalledChecks = 0
     let lastTime = player.currentTime
-    const shouldPlay = () => inView && !motion.matches && !userPaused.current && !document.hidden && !autoplayBlocked.current
+    const shouldPlay = () => inView && !motion.matches && !userPaused.current && !document.hidden
     const syncPlayback = () => {
       if (!shouldPlay()) player.pause()
-      else void player.play().catch((error: DOMException) => {
-        if (error.name === 'NotAllowedError') autoplayBlocked.current = true
+      else void player.play().catch(() => {
         if (player.paused) setPlaying(false)
       })
     }
@@ -92,7 +99,6 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
     if (!player) return
     if (player.paused) {
       userPaused.current = false
-      autoplayBlocked.current = false
       void player.play().catch(() => setPlaying(false))
     } else {
       userPaused.current = true
@@ -106,6 +112,7 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
         ref={video}
         src={active ? src : undefined}
         poster={poster}
+        autoPlay={active && inView && motionAllowed && !userPaused.current}
         muted={!soundOn}
         loop
         playsInline

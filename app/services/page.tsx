@@ -65,7 +65,7 @@ const services: Service[] = [
     title: 'Content Production',
     intro: 'We create visual content that tells your story with clarity and character, giving your brand a steady supply of engaging material.',
     imageAlt: 'Editorial portrait of a vendor framed by traditional calligraphy',
-    video: '/videos/services-content-production.mp4',
+    video: 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/high-res-content%20prod.mp4',
     details: [
       {
         title: 'Content Planning & Direction',

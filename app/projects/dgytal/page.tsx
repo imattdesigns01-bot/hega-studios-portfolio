@@ -96,17 +96,14 @@ export default function DgytalCaseStudyPage() {
           image('mug', 'Ceramic mug featuring the Dgytal logo'),
           image('business-card', 'Hand holding a Dgytal business card'),
         ]} />
-        <div className="case-grid-2">
-          {[
-            image('logo-white', 'White Dgytal logo on orange'),
-            image('logo-orange', 'Orange Dgytal logo on cream'),
-            image('logo-navy', 'Navy Dgytal logo on pale blue'),
-            image('logo-gradient', 'Navy Dgytal logo on an orange gradient'),
-          ].map((item) => (
-            <div className="case-media case-media--wide" key={item.name}>
-              <Image src={`/images/dgytal/${item.name}.webp`} alt={item.alt} fill sizes="50vw" />
-            </div>
-          ))}
+        <div className="case-media case-media--wide">
+          <Image
+            src="/images/dgytal/logo-colors.gif"
+            alt="Dgytal logo cycling through its four brand color combinations"
+            fill
+            unoptimized
+            sizes="100vw"
+          />
         </div>
         <DgytalMedia image={image('portfolio', 'Dgytal portfolio book on an orange textured surface')} />
         <DgytalPair images={[

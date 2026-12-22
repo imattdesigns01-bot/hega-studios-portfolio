@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo } from '@/components/showreel'
+import { ProjectPagination } from '@/components/project-pagination'
 
 export const metadata: Metadata = {
   title: 'Slide Home Insurance — Hega Studios',
@@ -280,6 +281,7 @@ export default function SlideCaseStudyPage() {
         </div>
       </section>
 
+      <ProjectPagination next={{ href: '/projects/henrys-camera', label: "Henry's Camera" }} />
       <ContactSection />
 
       <SiteFooter />

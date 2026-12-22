@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo } from '@/components/showreel'
+import { ProjectPagination } from '@/components/project-pagination'
 
 export const metadata: Metadata = {
   title: 'Dgytal Designs & Marketing — Hega Studios',
@@ -132,6 +133,10 @@ export default function DgytalCaseStudyPage() {
         <DgytalMedia image={image('stand', 'Dgytal promotional display stand outdoors')} />
         <DgytalMedia image={image('laptop', 'Dgytal website displayed on a laptop')} />
       </section>
+      <ProjectPagination
+        previous={{ href: '/projects/henrys-camera', label: "Henry's Camera" }}
+        next={{ href: '/projects/holland-america', label: 'Holland America' }}
+      />
       <ContactSection />
       <SiteFooter />
     </main>

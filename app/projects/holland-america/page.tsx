@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo } from '@/components/showreel'
+import { ProjectPagination } from '@/components/project-pagination'
 
 export const metadata: Metadata = {
   title: 'Holland America Line — Hega Studios',
@@ -115,6 +116,7 @@ export default function HollandAmericaCaseStudyPage() {
         </div>
         <CampaignMedia image={image('billboard', 'Holland America Line Alaska glacier campaign on a large billboard')} />
       </section>
+      <ProjectPagination previous={{ href: '/projects/dgytal', label: 'Dgytal' }} />
       <ContactSection />
       <SiteFooter />
     </main>

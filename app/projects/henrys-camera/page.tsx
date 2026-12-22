@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo } from '@/components/showreel'
+import { ProjectPagination } from '@/components/project-pagination'
 
 export const metadata: Metadata = {
   title: "The Gift of Lasting Moments — Henry's Camera | Hega Studios",
@@ -137,6 +138,10 @@ export default function HenrysCameraCaseStudyPage() {
           </picture>
         </div>
       </section>
+      <ProjectPagination
+        previous={{ href: '/projects/slide', label: 'Slide' }}
+        next={{ href: '/projects/dgytal', label: 'Dgytal' }}
+      />
       <ContactSection />
       <SiteFooter />
     </main>

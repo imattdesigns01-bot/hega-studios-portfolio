@@ -14,7 +14,7 @@ const work = [
 ]
 
 const services = [
-  { id: 'brand-development', title: 'Brand Development', text: 'Building distinctive brand identities and visual systems that give businesses a clear, consistent and recognisable presence.', skills: ['Visual Identity', 'Design Systems', 'Brand Guidelines', 'Corporate Communications.'], src: '/images/slide/brand-guide.jpg', alt: 'Slide brand guidelines compilation showing logo, color palette, typography, and photography rules', position: '50% 50%' },
+  { id: 'brand-development', title: 'Brand Development', text: 'Building distinctive brand identities and visual systems that give businesses a clear, consistent and recognisable presence.', skills: ['Visual Identity', 'Design Systems', 'Brand Guidelines', 'Corporate Communications'], src: '/images/slide/brand-guide.jpg', alt: 'Slide brand guidelines compilation showing logo, color palette, typography, and photography rules', position: '50% 50%' },
   { id: 'campaigns', title: 'Campaigns & Advertising', text: 'Developing creative concepts and campaigns that bring marketing ideas to life and help businesses connect with their audiences.', skills: ['Creative Direction', 'Seasonal Campaigns', 'Campaign Concepts', 'Launches and Advertising'], src: '/images/service-campaigns.jpg', alt: 'Person browsing the Henry’s Cyber Monday campaign website on a laptop', position: '50% 35%' },
   { id: 'content-production', title: 'Content Production', text: 'Creating engaging visual content that helps businesses tell their stories, communicate ideas and stay connected with their audiences.', skills: ['Social Content', 'Photography', 'Motion Graphics', 'Video Production'], src: '/images/service-content-production.jpg', alt: 'Editorial portrait of a vendor framed by traditional calligraphy scrolls', position: '50% 22%' },
   { id: 'marketing-design', title: 'Marketing Design', text: 'Designing purposeful marketing materials that keep businesses communicating consistently across different channels and touchpoints.', skills: ['Digital Graphics', 'Presentations', 'Print Design', 'Event Branding'], src: '/images/service-marketing-design.jpg', alt: 'Hand holding a smartphone displaying a Dgytal Inc. Instagram marketing post on an orange background', position: '50% 50%' },
@@ -72,7 +72,6 @@ export function HegaLanding() {
       <section className="approach" id="approach">
         <div className="approach-art"><Photo src="/images/approach-waves.jpg" alt="Abstract sculptural black and white waves" /></div>
         <div className="approach-copy">
-          <p className="eyebrow">The Hega approach</p>
           <h2>Creativity with<br />a clear purpose.</h2>
           <p>Every business has a story to tell and goals to achieve. We help bring them together through thoughtful branding, strategic design and creative solutions built around your business.</p>
           <div className="client-list">

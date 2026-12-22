@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "A holiday gift guide campaign for Henry's Camera, spanning digital, print and outdoor creative.",
 }
 
-type CampaignImage = { name: string; alt: string }
+type CampaignImage = { name: string; alt: string; extension?: 'webp' | 'jpg' | 'gif' }
 
 function CampaignMedia({
   image,
@@ -25,10 +25,11 @@ function CampaignMedia({
   return (
     <div className={`case-media ${square ? 'case-media--square' : 'case-media--wide'}`}>
       <Image
-        src={`/images/henrys-camera/${image.name}.webp`}
+        src={`/images/henrys-camera/${image.name}.${image.extension ?? 'webp'}`}
         alt={image.alt}
         fill
         priority={priority}
+        unoptimized={image.extension === 'gif'}
         sizes={square ? '(max-width: 600px) 100vw, 50vw' : '100vw'}
       />
     </div>
@@ -43,7 +44,7 @@ function CampaignPair({ images }: { images: [CampaignImage, CampaignImage] }) {
   )
 }
 
-const image = (name: string, alt: string): CampaignImage => ({ name, alt })
+const image = (name: string, alt: string, extension?: CampaignImage['extension']): CampaignImage => ({ name, alt, extension })
 
 export default function HenrysCameraCaseStudyPage() {
   return (
@@ -84,12 +85,7 @@ export default function HenrysCameraCaseStudyPage() {
       </section>
 
       <section className="case-gallery henrys-gallery" aria-label="Henry's Camera campaign showcase">
-        <CampaignMedia image={image('campaign-banner', 'The Gift of Lasting Moments holiday campaign artwork')} />
-        <CampaignPair images={[
-          image('stocking-stuffers', 'Red Stocking Stuffers for Creators campaign creative'),
-          image('under-500', 'Green Great Gifts Under $500 campaign creative'),
-        ]} />
-        <CampaignMedia image={image('citylight', "Henry's and Panasonic campaign poster in a citylight display")} />
+        <CampaignMedia image={image('campaign-billboard', 'The Gift of Lasting Moments campaign on a backlit indoor billboard', 'jpg')} />
         <div className="case-grid-2">
           <div className="case-media case-media--square">
             <LoopingVideo
@@ -99,32 +95,23 @@ export default function HenrysCameraCaseStudyPage() {
               defer
             />
           </div>
-          <CampaignMedia image={image('campaign-colors', 'Red, orange, green and teal seasonal campaign palette')} square />
+          <CampaignMedia image={image('campaign-colors', 'The campaign palette in red, orange, green and teal')} square />
         </div>
-        <CampaignMedia image={image('foldable', "Henry's holiday gift guide displayed on a folding phone")} />
+        <CampaignMedia image={image('fence-billboard', 'A row of Henry’s holiday gift campaign billboards', 'jpg')} />
+        <CampaignMedia image={image('citylight', "Henry's and Panasonic campaign poster in a citylight display")} />
+        <CampaignMedia image={image('foldable-phone', "Henry's holiday gift guide displayed on a folding phone", 'jpg')} />
         <CampaignMedia image={image('family', 'A family outdoors sharing a moment with a camera')} />
-        <CampaignMedia image={image('gift-tag', 'A Gift of Lasting Moments tag on a wrapped present')} />
+        <CampaignMedia image={image('gift-tag-new', 'A Gift of Lasting Moments tag on a wrapped present', 'jpg')} />
         <CampaignMedia image={image('laptop', "Henry's gift guide displayed on a laptop")} />
-        <CampaignMedia image={image('category-grid', 'Campaign graphics for camera equipment and gift price categories')} />
         <CampaignPair images={[
-          image('flyer', 'Printed Gift of Lasting Moments guide held outdoors'),
-          image('on-sale', 'On Sale & In Stock holiday campaign graphic'),
+          image('campaign-guide', 'Printed Gift of Lasting Moments guide held outdoors', 'jpg'),
+          image('billboard-offer', 'On Sale and In Stock holiday campaign billboard', 'jpg'),
         ]} />
-        <CampaignMedia image={image('street-poster', 'Gift of Lasting Moments street poster display')} />
-        <div className="case-grid-2 henrys-brand-grid">
-          {[
-            image('nikon', "Henry's and Nikon gift promotion"),
-            image('dji', "Henry's and DJI gift promotion"),
-            image('sigma', "Henry's and Sigma gift promotion"),
-            image('fujifilm', "Henry's and Fujifilm gift promotion"),
-          ].map((item) => (
-            <div className="case-media case-media--wide" key={item.name}>
-              <Image src={`/images/henrys-camera/${item.name}.webp`} alt={item.alt} fill sizes="50vw" />
-            </div>
-          ))}
-        </div>
-        <CampaignMedia image={image('station-poster', 'Henry’s and DJI campaign poster at a transit station')} />
-        <CampaignMedia image={image('mobile', 'Holiday gift guide viewed on a phone')} />
+        <CampaignMedia image={image('ipad-campaign', 'The Henry’s holiday gift guide displayed on a tablet', 'jpg')} />
+        <CampaignMedia image={image('street-kiosk', 'The Gift of Lasting Moments on a street-side display', 'jpg')} />
+        <CampaignMedia image={image('partner-billboards', 'Rotating Henry’s holiday campaign billboards for DJI, Fujifilm, Nikon and Sigma', 'gif')} />
+        <CampaignMedia image={image('phone-hand', 'The holiday gift guide on a phone held by hand', 'jpg')} />
+        <CampaignMedia image={image('station-poster-new', 'Henry’s and DJI campaign poster at a transit station', 'jpg')} />
         <div className="case-media case-media--wide">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet="/images/henrys-camera/email.webp" />

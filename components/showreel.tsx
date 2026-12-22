@@ -13,6 +13,7 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
 }) {
   const video = useRef<HTMLVideoElement>(null)
   const userPaused = useRef(false)
+  const autoplayBlocked = useRef(false)
   const [active, setActive] = useState(!defer)
   const [inView, setInView] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -37,8 +38,8 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
     const player = video.current
     if (!player) return
     const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting && entry.intersectionRatio >= 0.15)
-    }, { threshold: 0.15 })
+      setInView(entry.isIntersecting)
+    }, { rootMargin: '200px', threshold: 0 })
     observer.observe(player)
     return () => observer.disconnect()
   }, [])
@@ -47,13 +48,43 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
     const player = video.current
     if (!player || !active) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const syncMotion = () => {
-      if (!inView || motion.matches || userPaused.current) player.pause()
-      else void player.play().catch(() => setPlaying(false))
+    let retries = 0
+    let stalledChecks = 0
+    let lastTime = player.currentTime
+    const shouldPlay = () => inView && !motion.matches && !userPaused.current && !document.hidden && !autoplayBlocked.current
+    const syncPlayback = () => {
+      if (!shouldPlay()) player.pause()
+      else void player.play().catch((error: DOMException) => {
+        if (error.name === 'NotAllowedError') autoplayBlocked.current = true
+        if (player.paused) setPlaying(false)
+      })
     }
-    syncMotion()
-    motion.addEventListener('change', syncMotion)
-    return () => motion.removeEventListener('change', syncMotion)
+    // A play request can arrive before enough media has loaded, especially on slow connections.
+    const onCanPlay = () => { if (shouldPlay() && player.paused) syncPlayback() }
+    const watchdog = window.setInterval(() => {
+      if (!shouldPlay() || player.currentTime !== lastTime) {
+        lastTime = player.currentTime
+        stalledChecks = 0
+        return
+      }
+      stalledChecks += 1
+      if (stalledChecks < 3 || retries >= 2) return
+      retries += 1
+      stalledChecks = 0
+      // Reload only after sustained lack of progress. Ordinary buffering can recover itself.
+      player.load()
+      syncPlayback()
+    }, 4000)
+    syncPlayback()
+    player.addEventListener('canplay', onCanPlay)
+    motion.addEventListener('change', syncPlayback)
+    document.addEventListener('visibilitychange', syncPlayback)
+    return () => {
+      window.clearInterval(watchdog)
+      player.removeEventListener('canplay', onCanPlay)
+      motion.removeEventListener('change', syncPlayback)
+      document.removeEventListener('visibilitychange', syncPlayback)
+    }
   }, [active, inView])
 
   function togglePlayback() {
@@ -61,6 +92,7 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
     if (!player) return
     if (player.paused) {
       userPaused.current = false
+      autoplayBlocked.current = false
       void player.play().catch(() => setPlaying(false))
     } else {
       userPaused.current = true
@@ -77,9 +109,9 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
         muted={!soundOn}
         loop
         playsInline
-        preload={defer ? 'none' : 'auto'}
+        preload={active ? 'auto' : 'none'}
         aria-label={label}
-        onPlay={() => { setPlaying(true); setHasPlayed(true) }}
+        onPlaying={() => { setPlaying(true); setHasPlayed(true) }}
         onPause={() => setPlaying(false)}
         onVolumeChange={() => setSoundOn(!video.current?.muted)}
         onError={() => setFailed(true)}

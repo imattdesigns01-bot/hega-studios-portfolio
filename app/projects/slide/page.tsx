@@ -40,7 +40,6 @@ export default function SlideCaseStudyPage() {
       <section className="case-media case-media--wide" aria-label="Slide rebrand introduction">
         <LoopingVideo
           src="/videos/slide-new-look-60.mp4"
-          poster="/images/slide/meet-new-look.jpg"
           label="Slide New Look video"
           soundControl
         />
@@ -121,7 +120,6 @@ export default function SlideCaseStudyPage() {
         <div className="case-toggle-band">
           <LoopingVideo
             src="/videos/slide-logo-animation.mp4"
-            poster="/images/slide/logo-animation-poster.jpg"
             label="Slide logo animation"
             defer
           />
@@ -188,7 +186,6 @@ export default function SlideCaseStudyPage() {
         <div className="case-media case-media--wide">
           <LoopingVideo
             src="/videos/slide-shows-up.mp4"
-            poster="/images/slide/shows-up.jpg"
             label="Slide Shows Up animation"
             defer
           />
@@ -273,7 +270,6 @@ export default function SlideCaseStudyPage() {
         <div className="case-closing">
           <LoopingVideo
             src="/videos/slide-last-media.mp4"
-            poster="/images/slide/more-than-coverage.jpg"
             label="More than coverage"
             defer
             closingTitle="More than coverage"

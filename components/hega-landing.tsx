@@ -93,7 +93,7 @@ export function HegaLanding() {
 
       <section className="services-section" id="services">
         <div className="section-heading"><div><h2>Our services</h2><p className="section-sub">Discover the creative capabilities and expertise we<br className="desktop-break" /> bring to help your business move forward.</p></div></div>
-        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image">{service.id === 'content-production' ? <LoopingVideo src="/videos/content-production-new.mp4" poster={service.src} label="Content Production reel" defer /> : <Photo src={service.src} alt={service.alt} position={service.position} />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}><ServiceTitle title={service.title} /></Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
+        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image">{service.id === 'content-production' ? <LoopingVideo src="/videos/content-production-new.mp4" label="Content Production reel" defer /> : <Photo src={service.src} alt={service.alt} position={service.position} />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}><ServiceTitle title={service.title} /></Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
       </section>
 
       <section className="testimonials" id="testimonials">

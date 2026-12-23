@@ -79,7 +79,6 @@ export default function HollandAmericaCaseStudyPage() {
         <div className="case-media case-media--wide" style={{ aspectRatio: '1860 / 1080' }}>
           <LoopingVideo
             src="/videos/holland-america-reel.mp4"
-            poster="/images/holland-america/street-campaign.webp"
             label="Holland America campaign reel"
             defer
             soundControl
@@ -101,7 +100,6 @@ export default function HollandAmericaCaseStudyPage() {
         <div className="case-media case-media--wide">
           <LoopingVideo
             src="/videos/holland-scroll.mp4"
-            poster="/images/holland-america/digital-ads.webp"
             label="Holland America 3 Day Deal campaign scroll"
             defer
           />

@@ -118,7 +118,6 @@ export default function ServicesPage() {
             {service.video ? (
               <LoopingVideo
                 src={service.video}
-                poster={`/images/services/${service.id}-poster.webp`}
                 label="Content Production video"
                 defer
                 soundControl

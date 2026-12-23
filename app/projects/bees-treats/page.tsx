@@ -47,17 +47,19 @@ export default function BeesTreatsPage() {
         </div>
       </section>
 
-      <section className="case-media case-media--wide" aria-label="Bee&apos;s Treats Christmas ad video">
-        <video
-          src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Xmas%20Ad%20Video.mp4"
-          poster="/images/video-posters/bees-treats-video.webp"
-          autoPlay
-          muted
-          controls
-          playsInline
-          preload="metadata"
-          aria-label="Bee&apos;s Treats Christmas ad video"
-        />
+      <section className="case-gallery" aria-label="Bee&apos;s Treats Christmas ad video">
+        <div className="case-media case-media--wide">
+          <video
+            src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Xmas%20Ad%20Video.mp4"
+            poster="/images/video-posters/bees-treats-video.webp"
+            autoPlay
+            muted
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Bee&apos;s Treats Christmas ad video"
+          />
+        </div>
       </section>
 
       <ProjectPagination

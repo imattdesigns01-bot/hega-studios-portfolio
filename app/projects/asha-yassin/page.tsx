@@ -47,17 +47,19 @@ export default function AshaYassinPage() {
         </div>
       </section>
 
-      <section className="case-media case-media--wide" aria-label="Asha Yassin interview video">
-        <video
-          src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Interview_Session_Asha_Yassin.mp4"
-          poster="/images/video-posters/asha-yassin-video.webp"
-          autoPlay
-          muted
-          controls
-          playsInline
-          preload="metadata"
-          aria-label="Asha Yassin interview video"
-        />
+      <section className="case-gallery" aria-label="Asha Yassin interview video">
+        <div className="case-media case-media--wide">
+          <video
+            src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Interview_Session_Asha_Yassin.mp4"
+            poster="/images/video-posters/asha-yassin-video.webp"
+            autoPlay
+            muted
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Asha Yassin interview video"
+          />
+        </div>
       </section>
 
       <ProjectPagination previous={{ href: '/projects/bees-treats', label: "Bee's Treats Xmas Ad" }} />

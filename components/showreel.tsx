@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
-export function LoopingVideo({ src, label, defer = false, soundControl = false, closingTitle }: {
+export function LoopingVideo({ src, poster, label, defer = false, soundControl = false, closingTitle }: {
   src: string
+  poster: string
   label: string
   defer?: boolean
   soundControl?: boolean
@@ -110,6 +111,7 @@ export function LoopingVideo({ src, label, defer = false, soundControl = false, 
       <video
         ref={video}
         src={active ? src : undefined}
+        poster={poster}
         autoPlay={active && inView && motionAllowed && !userPaused.current}
         muted={!soundOn}
         loop
@@ -150,7 +152,7 @@ export function LoopingVideo({ src, label, defer = false, soundControl = false, 
 export function Showreel() {
   return (
     <section className="showreel" aria-label="Studio showreel">
-      <LoopingVideo src="/videos/reel-new1.mp4" label="Hega Studios showreel" />
+      <LoopingVideo src="/videos/reel-new1.mp4" poster="/images/video-posters/landing-showreel.webp" label="Hega Studios showreel" />
     </section>
   )
 }

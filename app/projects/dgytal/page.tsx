@@ -87,6 +87,7 @@ export default function DgytalCaseStudyPage() {
         <div className="case-media case-media--wide">
           <LoopingVideo
             src="/videos/dgytal-logo-animation.mp4"
+            poster="/images/video-posters/dgytal-logo-animation.webp"
             label="Dgytal Designs & Marketing logo animation"
             defer
           />
@@ -118,6 +119,7 @@ export default function DgytalCaseStudyPage() {
         <div className="case-media case-media--wide">
           <LoopingVideo
             src="/videos/dgytal-scroll.mp4"
+            poster="/images/video-posters/dgytal-scroll.webp"
             label="Dgytal social media design scroll"
             defer
           />

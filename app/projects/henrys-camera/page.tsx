@@ -90,6 +90,7 @@ export default function HenrysCameraCaseStudyPage() {
           <div className="case-media case-media--square">
             <LoopingVideo
               src="/videos/gift-of-lasting-moments-logo.mp4"
+              poster="/images/video-posters/gift-of-lasting-moments-logo.webp"
               label="The Gift of Lasting Moments logo animation"
               defer
             />

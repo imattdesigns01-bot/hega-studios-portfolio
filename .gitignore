@@ -21,6 +21,10 @@ yarn-error.log*
 # env files
 .env*
 
+# Large local-only video sources used by next dev
+/public/videos/hero-reel-local.mp4
+/public/videos/landing-services-reel-local.mp4
+
 # vercel
 .vercel
 

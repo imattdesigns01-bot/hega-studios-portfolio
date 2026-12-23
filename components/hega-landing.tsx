@@ -6,6 +6,10 @@ import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo, Showreel } from '@/components/showreel'
 
+const landingContentReelSrc = process.env.NODE_ENV === 'development'
+  ? '/videos/landing-services-reel-local.mp4'
+  : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Landing%20Page%20Services%20Reel.mp4'
+
 const work = [
   { title: 'Slide', year: '2025', src: '/images/work-slide.jpg', alt: 'Purple woven cloth tag embroidered with the Slide logo', position: '50% 50%', href: '/projects/slide' },
   { title: "Henry’s Camera", year: '2026', src: '/images/work-henrys-camera.jpg', alt: 'Henry’s holiday campaign citylight poster mockup — The Gift of Lasting Moments', position: '50% 50%', href: '/projects/henrys-camera' },
@@ -93,7 +97,7 @@ export function HegaLanding() {
 
       <section className="services-section" id="services">
         <div className="section-heading"><div><h2>Our services</h2><p className="section-sub">Discover the creative capabilities and expertise we<br className="desktop-break" /> bring to help your business move forward.</p></div></div>
-        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image">{service.id === 'content-production' ? <LoopingVideo src="/videos/content-production-new.mp4" poster="/images/video-posters/content-production-reel.webp" label="Content Production reel" defer /> : <Photo src={service.src} alt={service.alt} position={service.position} />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}><ServiceTitle title={service.title} /></Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
+        <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image">{service.id === 'content-production' ? <LoopingVideo src={landingContentReelSrc} poster="/images/video-posters/content-production-reel.webp" label="Content Production reel" defer /> : <Photo src={service.src} alt={service.alt} position={service.position} />}</div><div className="service-copy"><h3><Link href={`/services#${service.id}`}><ServiceTitle title={service.title} /></Link></h3><p>{service.text}</p><ul>{service.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div></article>)}</div>
       </section>
 
       <section className="testimonials" id="testimonials">

@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
+const heroReelSrc = process.env.NODE_ENV === 'development'
+  ? '/videos/hero-reel-local.mp4'
+  : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Hero%20Reel.mp4'
+
 export function LoopingVideo({ src, poster, label, defer = false, soundControl = false, closingTitle }: {
   src: string
   poster: string
@@ -152,7 +156,7 @@ export function LoopingVideo({ src, poster, label, defer = false, soundControl =
 export function Showreel() {
   return (
     <section className="showreel" aria-label="Studio showreel">
-      <LoopingVideo src="/videos/reel-new1.mp4" poster="/images/video-posters/landing-showreel.webp" label="Hega Studios showreel" />
+      <LoopingVideo src={heroReelSrc} poster="/images/video-posters/landing-showreel.webp" label="Hega Studios showreel" />
     </section>
   )
 }

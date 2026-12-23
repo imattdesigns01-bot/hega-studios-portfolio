@@ -15,6 +15,8 @@ const work = [
   { title: "Henry’s Camera", year: '2026', src: '/images/work-henrys-camera.jpg', alt: 'Henry’s holiday campaign citylight poster mockup — The Gift of Lasting Moments', position: '50% 50%', href: '/projects/henrys-camera' },
   { title: 'Dgytal', year: '2024', src: '/images/dgytal/portfolio.webp', alt: 'Dgytal Portfolio book on an orange textured surface', position: '50% 50%', href: '/projects/dgytal' },
   { title: 'Holland America', year: '2024', src: '/images/work-holland-america.jpg', alt: 'Traveler relaxing in a beach chair draped with a Holland America Line towel facing a cruise ship', position: '50% 55%', href: '/projects/holland-america' },
+  { title: "Bee's Treats Xmas Ad", year: '2025', src: '/images/work-bees-treats.gif', alt: "Bee's Treats Christmas campaign, featuring holiday baking and family moments", position: '50% 50%', href: '/projects/bees-treats' },
+  { title: 'Asha Yassin Interview', year: '2025', src: '/images/work-asha-yassin.gif', alt: 'Asha Yassin speaking in an interview at Kadri Psychology', position: '50% 50%', href: '/projects/asha-yassin' },
 ]
 
 const services = [

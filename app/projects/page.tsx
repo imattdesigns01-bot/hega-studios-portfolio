@@ -45,6 +45,22 @@ const projects = [
     href: '/projects/holland-america',
   },
   {
+    title: "Bee's Treats Xmas Ad",
+    src: '/images/work-bees-treats.gif',
+    alt: "Bee's Treats Christmas campaign, featuring holiday baking and family moments",
+    position: '50% 50%',
+    align: 'right' as const,
+    href: '/projects/bees-treats',
+  },
+  {
+    title: 'Asha Yassin Interview',
+    src: '/images/work-asha-yassin.gif',
+    alt: 'Asha Yassin speaking in an interview at Kadri Psychology',
+    position: '50% 50%',
+    align: 'left' as const,
+    href: '/projects/asha-yassin',
+  },
+  {
     title: 'SeatGeek',
     src: '/images/work-seatgeek.jpg',
     alt: 'SeatGeek stadium ribbon board branding during a packed college football game',

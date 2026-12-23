@@ -116,7 +116,10 @@ export default function HollandAmericaCaseStudyPage() {
         </div>
         <CampaignMedia image={image('billboard', 'Holland America Line Alaska glacier campaign on a large billboard')} />
       </section>
-      <ProjectPagination previous={{ href: '/projects/dgytal', label: 'Dgytal' }} />
+      <ProjectPagination
+        previous={{ href: '/projects/dgytal', label: 'Dgytal' }}
+        next={{ href: '/projects/bees-treats', label: "Bee's Treats Xmas Ad" }}
+      />
       <ContactSection />
       <SiteFooter />
     </main>

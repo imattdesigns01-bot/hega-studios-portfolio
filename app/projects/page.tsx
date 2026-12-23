@@ -38,8 +38,8 @@ const projects = [
   },
   {
     title: 'Holland America',
-    src: '/images/holland-america-cover.jpg',
-    alt: 'Holland America Line campaign creative',
+    src: '/images/holland-america-cover.webp',
+    alt: 'Holland America Line logo above a fleet of cruise ships at sea',
     position: '50% 55%',
     align: 'left' as const,
     href: '/projects/holland-america',

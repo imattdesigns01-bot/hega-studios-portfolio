@@ -37,6 +37,22 @@ const projects = [
     href: '/projects/henrys-camera',
   },
   {
+    title: "Henry's Black Friday",
+    src: '/images/henrys-black-friday/hero.webp',
+    alt: "Henry's Black Friday campaign on a building billboard",
+    position: '50% 50%',
+    align: 'right' as const,
+    href: '/projects/henrys-black-friday',
+  },
+  {
+    title: "Henry's Boxing Week Sale",
+    src: '/images/henrys-boxing-week/phone-in-jeans.webp',
+    alt: "Henry's Boxing Week offer displayed on a phone in a jacket pocket",
+    position: '50% 50%',
+    align: 'left' as const,
+    href: '/projects/henrys-boxing-week',
+  },
+  {
     title: 'Dgytal',
     src: '/images/dgytal/mobile.webp',
     alt: 'Dgytal social media design displayed on a phone held against an orange background',

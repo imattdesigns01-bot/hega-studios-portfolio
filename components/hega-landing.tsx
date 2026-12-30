@@ -6,12 +6,16 @@ import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo, Showreel } from '@/components/showreel'
 
-const landingContentReelSrc = 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Landing%20Page%20Services%20Reel%20-%20New.mp4'
+const landingContentReelSrc = process.env.NODE_ENV === 'development'
+  ? '/videos/landing-services-reel-local.mp4'
+  : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Landing%20Page%20Services%20Reel%20-%20New.mp4'
 
 const work = [
   { title: 'Slide', year: '2025', src: '/images/work-slide.jpg', alt: 'Purple woven cloth tag embroidered with the Slide logo', position: '50% 50%', href: '/projects/slide' },
-  { title: 'Slide Nation', year: '2025', src: '/images/slide-nation/12.webp', alt: 'Slide Nation Expansion Tour billboard', position: '50% 50%', href: '/projects/slide-nation' },
-  { title: "Henry’s Camera", year: '2026', src: '/images/work-henrys-camera.jpg', alt: 'Henry’s holiday campaign citylight poster mockup — The Gift of Lasting Moments', position: '50% 50%', href: '/projects/henrys-camera' },
+  { title: 'Slide Nation', year: '2026', src: '/images/slide-nation/12.webp', alt: 'Slide Nation Expansion Tour billboard', position: '50% 50%', href: '/projects/slide-nation' },
+  { title: 'The Gift of Lasting Moments', year: '2026', src: '/images/work-henrys-camera.jpg', alt: 'Henry’s holiday campaign citylight poster mockup — The Gift of Lasting Moments', position: '50% 50%', href: '/projects/henrys-camera' },
+  { title: "Henry's Black Friday", year: '2026', src: '/images/henrys-black-friday/hero.webp', alt: "Henry's Black Friday billboard campaign", position: '50% 50%', href: '/projects/henrys-black-friday' },
+  { title: "Henry's Boxing Week Sale", year: '2026', src: '/images/henrys-boxing-week/phone-in-jeans.webp', alt: "Henry's Boxing Week offer displayed on a phone in a jacket pocket", position: '50% 50%', href: '/projects/henrys-boxing-week' },
   { title: 'Dgytal', year: '2024', src: '/images/dgytal/portfolio.webp', alt: 'Dgytal Portfolio book on an orange textured surface', position: '50% 50%', href: '/projects/dgytal' },
   { title: 'Holland America', year: '2024', src: '/images/work-holland-america.jpg', alt: 'Traveler relaxing in a beach chair draped with a Holland America Line towel facing a cruise ship', position: '50% 55%', href: '/projects/holland-america' },
   { title: "Bee's Treats Xmas Ad", year: '2025', src: '/images/work-bees-treats.gif', alt: "Bee's Treats Christmas campaign, featuring holiday baking and family moments", position: '50% 50%', href: '/projects/bees-treats' },

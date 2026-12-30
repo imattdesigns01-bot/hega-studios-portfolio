@@ -131,7 +131,7 @@ export default function DgytalCaseStudyPage() {
         <DgytalMedia image={image('laptop', 'Dgytal website displayed on a laptop')} />
       </section>
       <ProjectPagination
-        previous={{ href: '/projects/henrys-camera', label: "Henry's Camera" }}
+        previous={{ href: '/projects/henrys-boxing-week', label: "Henry's Boxing Week Sale" }}
         next={{ href: '/projects/holland-america', label: 'Holland America' }}
       />
       <ContactSection />

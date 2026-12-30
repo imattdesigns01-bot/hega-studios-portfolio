@@ -50,7 +50,9 @@ export default function BeesTreatsPage() {
       <section className="case-gallery" aria-label="Bee&apos;s Treats Christmas ad video">
         <div className="case-media case-media--wide">
           <video
-            src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Xmas%20Ad%20Video.mp4"
+            src={process.env.NODE_ENV === 'development'
+              ? '/videos/bees-treats-local.mp4'
+              : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Xmas%20Ad%20Video.mp4'}
             poster="/images/video-posters/bees-treats-video.webp"
             autoPlay
             muted

@@ -28,7 +28,7 @@ export default function SlideNationPage() {
         <p className="case-subtitle">The Expansion Tour</p>
         <div className="case-meta">
           <div><span>Client</span><b>Slide Home Insurance</b></div>
-          <div><span>Year</span><b>2025</b></div>
+          <div><span>Year</span><b>2026</b></div>
           <div><span>Services</span><b>Branding, Marketing Design, Motion Design</b></div>
         </div>
       </section>
@@ -72,7 +72,14 @@ export default function SlideNationPage() {
           <NationImage id={1} alt="Slide Nation record-inspired packaging" square />
         </div>
         <div className="case-media case-media--wide">
-          <LoopingVideo src="https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Flag%20Video.mp4" poster="/images/slide-nation/10.webp" label="Slide Nation flag animation" defer />
+          <LoopingVideo
+            src={process.env.NODE_ENV === 'development'
+              ? '/videos/slide-nation-flag-local.mp4'
+              : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Flag%20Video.mp4'}
+            poster="/images/slide-nation/10.webp"
+            label="Slide Nation flag animation"
+            defer
+          />
         </div>
         <div className="case-grid-2">
           <NationImage id={17} alt="Slide Nation event signage" square />

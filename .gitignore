@@ -24,6 +24,9 @@ yarn-error.log*
 # Large local-only video sources used by next dev
 /public/videos/hero-reel-local.mp4
 /public/videos/landing-services-reel-local.mp4
+/public/videos/content-production-local.mp4
+/public/videos/bees-treats-local.mp4
+/public/videos/slide-nation-flag-local.mp4
 
 # vercel
 .vercel

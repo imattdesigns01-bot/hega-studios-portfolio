@@ -39,7 +39,7 @@ export function SiteFooter() {
           </div>
           <div>
             <span>(Socials)</span>
-            <span className="footer-unavailable">Instagram · coming soon</span>
+            <a href="https://www.instagram.com/hegastudios?cnvx=MXNmaW1kenpnczBhNQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
             <span className="footer-unavailable">Behance · coming soon</span>
             <span className="footer-unavailable">LinkedIn · coming soon</span>
           </div>

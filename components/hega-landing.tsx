@@ -30,12 +30,36 @@ const services = [
 ]
 
 const quotes = [
-  ['Exceptional Branding That Elevated Our Identity.', 'Their strategic approach completely transformed our brand. We’re now a much stronger name in the market.', 'Dave Mitchell', 'Family Co.'],
-  ['Outstanding Website Design, Exceeding Expectations.', 'The website they created is stunning, user-friendly, and has boosted our online conversions significantly.', 'Sara Thompson', 'Studio North'],
-  ['Creative Solutions That Drove Real Results for Our Website.', 'Their designs are not only beautiful but effective. Our sales increased by 30% post-launch.', 'Emil Rogers', 'Urban Grove'],
-  ['Seamless Collaboration & Support With Exceptional Results.', 'Working with them was easy and efficient. They perfectly captured our vision and the results were outstanding.', 'Michaela Lee', 'Project Bloom'],
-  ['Strategic Branding & Identity With Immediate Impact.', 'Our new branding resonated with our audience immediately. We’ve received so many compliments and new business inquiries.', 'Amanda Lopez', 'Lumen'],
-  ['UX Design That Transformed Our User Experience.', 'Their UX design made our platform more intuitive and enjoyable to use. Customer satisfaction has dramatically improved.', 'Jason Carter', 'Juniper'],
+  {
+    text: 'I had the pleasure of working with Abi for nearly two years as his Art Director at HAL. Working remotely from the UK and later Canada, while most of the team was in Seattle, Abi quickly proved himself to be an intuitive, communicative, and very talented addition to our full-time freelance design team.',
+    name: 'DJ Baker',
+    role: 'Senior Manager',
+    company: 'Holland America Line',
+  },
+  {
+    text: 'Abi was a great asset to our team. He worked across multiple brands at once and delivered effective designs for campaigns and projects. I wouldn’t hesitate to hire him again.',
+    name: 'Katarina Westwood',
+    role: 'Digital Marketing Manager',
+    company: 'University of Warwick',
+  },
+  {
+    text: 'Abiodun is a bundle of talent and a great executor. Having him on the team for over two years was a great plus in shaping the next phase of innovation at Travelbeta. His ability to wear many hats makes him stand out. Highly recommendable if you need to get the job done!',
+    name: 'Ebere Udochukwu',
+    role: 'COO',
+    company: 'Travelbeta',
+  },
+  {
+    text: 'It’s rare to come across a talent like Abiodun. I had the pleasure of working with him for almost a year at Isobar. His dedication and approach to work are impeccable.',
+    name: 'Chibuzor Chukwueke',
+    role: 'Senior Account Manager',
+    company: 'Isobar',
+  },
+  {
+    text: 'Abiodun is the best at digital product design and branding. He is well organized, diligent, and a fast learner. All these attributes were critical when developing the new Travelbeta website. It was a pleasure to work with him.',
+    name: 'Johnbosco Eme-Okafor',
+    role: 'CTO',
+    company: 'Travelbeta',
+  },
 ]
 
 function ServiceTitle({ title }: { title: string }) {
@@ -107,7 +131,7 @@ export function HegaLanding() {
 
       <section className="testimonials" id="testimonials">
         <div className="section-heading"><div><h2>Great work.<br />Great words.</h2><p className="section-sub">Our work is only part of the story. Here&apos;s what the<br className="desktop-break" /> people we&apos;ve worked with have to say.</p></div></div>
-        <div className="quote-grid">{quotes.map(([title, text, name, company], index) => <article className="quote-card" key={name}><span className="quote-mark">“</span><h3>{title}</h3><p>{text}</p><div className="quote-person"><span className={`avatar avatar-${index + 1}`} aria-hidden="true">{name.slice(0, 1)}</span><div><b>{name}</b><small>{company}</small></div></div></article>)}</div>
+        <div className="quote-grid">{quotes.map(({ text, name, role, company }) => <article className="quote-card" key={name}><span className="quote-mark">“</span><p>{text}</p><div className="quote-person"><div><b>{name}</b><small>{role} · {company}</small></div></div></article>)}</div>
       </section>
 
       <ContactSection />

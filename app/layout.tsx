@@ -1,15 +1,24 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Archivo, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' })
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const archivo = localFont({
+  src: './fonts/archivo-latin.woff2',
+  weight: '100 900',
+  variable: '--font-archivo',
+  display: 'swap',
+})
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'Hega Studios — Good ideas deserve great execution',
   description: 'Independent creative studio turning business ambitions into thoughtful brands, compelling campaigns and digital experiences.',
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/favicon-32.png?v=2', type: 'image/png', sizes: '32x32' },

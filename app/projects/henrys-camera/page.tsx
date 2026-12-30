@@ -126,7 +126,7 @@ export default function HenrysCameraCaseStudyPage() {
         </div>
       </section>
       <ProjectPagination
-        previous={{ href: '/projects/slide', label: 'Slide' }}
+        previous={{ href: '/projects/slide-nation', label: 'Slide Nation' }}
         next={{ href: '/projects/dgytal', label: 'Dgytal' }}
       />
       <ContactSection />

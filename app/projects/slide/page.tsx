@@ -281,7 +281,7 @@ export default function SlideCaseStudyPage() {
         </div>
       </section>
 
-      <ProjectPagination next={{ href: '/projects/henrys-camera', label: "Henry's Camera" }} />
+      <ProjectPagination next={{ href: '/projects/slide-nation', label: 'Slide Nation' }} />
       <ContactSection />
 
       <SiteFooter />

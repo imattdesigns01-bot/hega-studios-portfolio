@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
-const heroReelSrc = process.env.NODE_ENV === 'development'
-  ? '/videos/hero-reel-local.mp4'
-  : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Hero%20Reel.mp4'
+const heroReelSrc = 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Hero%20Reel-New.mp4'
 
 export function LoopingVideo({ src, poster, label, defer = false, soundControl = false, closingTitle }: {
   src: string

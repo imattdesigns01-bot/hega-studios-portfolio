@@ -21,6 +21,14 @@ const projects = [
     href: '/projects/slide',
   },
   {
+    title: 'Slide Nation',
+    src: '/images/slide-nation/12.webp',
+    alt: 'Slide Nation Expansion Tour billboard',
+    position: '50% 50%',
+    align: 'left' as const,
+    href: '/projects/slide-nation',
+  },
+  {
     title: "Henry's Camera",
     src: '/images/work-henrys-camera.jpg',
     alt: "Henry's holiday campaign citylight poster mockup — The Gift of Lasting Moments",

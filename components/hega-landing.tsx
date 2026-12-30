@@ -6,12 +6,11 @@ import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 import { LoopingVideo, Showreel } from '@/components/showreel'
 
-const landingContentReelSrc = process.env.NODE_ENV === 'development'
-  ? '/videos/landing-services-reel-local.mp4'
-  : 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Landing%20Page%20Services%20Reel.mp4'
+const landingContentReelSrc = 'https://wwvcalymfer9lot8.public.blob.vercel-storage.com/Landing%20Page%20Services%20Reel%20-%20New.mp4'
 
 const work = [
   { title: 'Slide', year: '2025', src: '/images/work-slide.jpg', alt: 'Purple woven cloth tag embroidered with the Slide logo', position: '50% 50%', href: '/projects/slide' },
+  { title: 'Slide Nation', year: '2025', src: '/images/slide-nation/12.webp', alt: 'Slide Nation Expansion Tour billboard', position: '50% 50%', href: '/projects/slide-nation' },
   { title: "Henry’s Camera", year: '2026', src: '/images/work-henrys-camera.jpg', alt: 'Henry’s holiday campaign citylight poster mockup — The Gift of Lasting Moments', position: '50% 50%', href: '/projects/henrys-camera' },
   { title: 'Dgytal', year: '2024', src: '/images/dgytal/portfolio.webp', alt: 'Dgytal Portfolio book on an orange textured surface', position: '50% 50%', href: '/projects/dgytal' },
   { title: 'Holland America', year: '2024', src: '/images/work-holland-america.jpg', alt: 'Traveler relaxing in a beach chair draped with a Holland America Line towel facing a cruise ship', position: '50% 55%', href: '/projects/holland-america' },

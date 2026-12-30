@@ -31,31 +31,31 @@ const services = [
 
 const quotes = [
   {
-    text: 'I had the pleasure of working with Abi for nearly two years as his Art Director at HAL. Working remotely from the UK and later Canada, while most of the team was in Seattle, Abi quickly proved himself to be an intuitive, communicative, and very talented addition to our full-time freelance design team.',
+    text: 'I had the pleasure of working with Hega Studios for nearly two years as Art Director at HAL. Collaborating remotely from the UK and later Canada, while most of our team was in Seattle, Hega Studios proved to be an intuitive, communicative, and very talented addition to our full-time freelance design team.',
     name: 'DJ Baker',
     role: 'Senior Manager',
     company: 'Holland America Line',
   },
   {
-    text: 'Abi was a great asset to our team. He worked across multiple brands at once and delivered effective designs for campaigns and projects. I wouldn’t hesitate to hire him again.',
+    text: 'Hega Studios was a great asset to our team. The studio worked across multiple brands at once and delivered effective designs for campaigns and projects. I wouldn’t hesitate to work with them again.',
     name: 'Katarina Westwood',
     role: 'Digital Marketing Manager',
     company: 'University of Warwick',
   },
   {
-    text: 'Abiodun is a bundle of talent and a great executor. Having him on the team for over two years was a great plus in shaping the next phase of innovation at Travelbeta. His ability to wear many hats makes him stand out. Highly recommendable if you need to get the job done!',
+    text: 'The Hega Studios team brings a wide range of talent and strong execution. Having them on the team for over two years was a great plus in shaping the next phase of innovation at Travelbeta. Their ability to wear many hats makes the studio stand out. Highly recommendable if you need to get the job done!',
     name: 'Ebere Udochukwu',
     role: 'COO',
     company: 'Travelbeta',
   },
   {
-    text: 'It’s rare to come across a talent like Abiodun. I had the pleasure of working with him for almost a year at Isobar. His dedication and approach to work are impeccable.',
+    text: 'It’s rare to come across a creative studio like Hega Studios. We had the pleasure of working with the studio for almost a year at Isobar. The team’s dedication and approach to work are impeccable.',
     name: 'Chibuzor Chukwueke',
     role: 'Senior Account Manager',
     company: 'Isobar',
   },
   {
-    text: 'Abiodun is the best at digital product design and branding. He is well organized, diligent, and a fast learner. All these attributes were critical when developing the new Travelbeta website. It was a pleasure to work with him.',
+    text: 'Hega Studios is excellent at digital product design and branding. The team is well organized, diligent, and quick to learn. These qualities were critical when developing the new Travelbeta website. It was a pleasure to work with them.',
     name: 'Johnbosco Eme-Okafor',
     role: 'CTO',
     company: 'Travelbeta',
